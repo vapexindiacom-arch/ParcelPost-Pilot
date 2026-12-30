@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <!--BRIDGE-->
+    <title>ParcelPost · Tracking imports</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/csv.js" defer></script>
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong
+          ><svg
+            width="33"
+            height="33"
+            viewBox="0 0 34 34"
+            fill="none"
+            stroke="#c8fc72"
+            stroke-width="2"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M3 9 17 2l14 7v16l-14 7-14-7zM3 9l14 7 14-7M17 16v16M10 5l14 7v7"
+            />
+          </svg>
+          ParcelPost</strong
+        ><span id="mode">Connecting…</span>
+      </nav>
+    </header>
+    <main>
+      <div class="top">
+        <div>
+          <h1>Import tracking</h1>
+          <p>One shipment per order. Review each match before fulfillment.</p>
+        </div>
+        <a href="/sample.csv" download>↓ Sample CSV</a>
+      </div>
+      <section class="upload">
+        <label id="zone"
+          ><input id="file" type="file" accept=".csv" /><svg
+            width="48"
+            height="48"
+            viewBox="0 0 48 48"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M9 30v8a3 3 0 0 0 3 3h24a3 3 0 0 0 3-3v-8M24 31V6m-10 10L24 6l10 10"
+            /></svg
+          ><b>Drop a CSV here or <u>choose a file</u></b
+          ><span>Up to 100 rows · 200 KB · UTF-8</span></label
+        >
+        <div class="top">
+          <span id="help">Checking mode</span
+          ><button id="example">Try sample data</button>
+        </div>
+      </section>
+      <div role="status" id="msg"></div>
+      <section hidden id="panel">
+        <div class="top">
+          <h2 id="summary"></h2>
+          <button class="light" id="export">Export report ↓</button>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Carrier / tracking</th>
+                <th>Payment</th>
+                <th>Notify</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody id="list"></tbody>
+          </table>
+        </div>
+        <div class="top" id="actions">
+          <label
+            ><input id="notify" type="checkbox" checked /> Request Shopify
+            notifications for “yes” rows</label
+          ><button id="send">Review</button>
+        </div>
+      </section>
+      <details>
+        <summary>CSV format and supported carriers</summary>
+        <p>
+          Use orderid (Shopify order name, e.g. #1001), trackingnumber,
+          carrier-name and notify_customer (yes or no). Optional columns are
+          trackingurl and tags. Keep tags blank. Leave the URL blank for Shopify
+          carrier links or supply an HTTPS carrier link containing the tracking
+          number.
+        </p>
+        <p id="carriers"></p>
+        <p>
+          Only upload orders ready to ship, including any with outstanding
+          balances. Check the payment column. This app does not collect payment.
+          Split, partially fulfilled and held shipments require review.
+        </p>
+      </details>
+      <details>
+        <summary>Privacy and notifications</summary>
+        <p>
+          Order data stays in this tab and Shopify. The app server does not
+          store imports. Downloaded reports stay on your device. Shopify
+          controls sending and delivery of shipping confirmations. Keep this tab
+          open while importing.
+        </p>
+      </details>
+    </main>
+    <dialog>
+      <h2 id="title"></h2>
+      <p id="question"></p>
+      <div class="top">
+        <button class="light" id="back">Go back</button
+        ><button id="confirm">Confirm</button>
+      </div>
+    </dialog>
+  </body>
+</html>
